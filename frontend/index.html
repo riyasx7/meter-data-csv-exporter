@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meter Data CSV Exporter</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Meter Data to CSV</h1>
+    <form id="dataForm">
+      <div class="form-group">
+        <label for="meterSelect">Meter Name</label>
+        <select id="meterSelect" required>
+          <option value="">Loading meters...</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="tableSelect">Table Type</label>
+        <select id="tableSelect" required>
+          <option value="minute_wise_data_table">minute_wise_data_table</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fromDate">From Date &amp; Time</label>
+        <input type="datetime-local" id="fromDate" required />
+      </div>
+
+      <div class="form-group">
+        <label for="toDate">To Date &amp; Time</label>
+        <input type="datetime-local" id="toDate" required />
+      </div>
+
+      <button type="submit" id="submitBtn">Download CSV</button>
+    </form>
+
+    <div id="loading" class="loading" style="display:none;">
+      <div class="spinner"></div>
+      <p>Fetching data from database...</p>
+    </div>
+
+    <div id="error" class="error"></div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
