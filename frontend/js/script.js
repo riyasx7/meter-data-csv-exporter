@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const loading = document.getElementById('loading');
   const errorDiv = document.getElementById('error');
   const form = document.getElementById('dataForm');
+  const API_URL = 'https://meter-csv-backend.onrender.com';
 
   // ---- Default to today, minute-rounded -------------------------------------------------
   const now = new Date();
@@ -24,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function loadMeters() {
     try {
       meterSelect.innerHTML = '<option>Loading...</option>';
-      const res = await fetch('/api/meters');
+      const res = await fetch(`${API_URL}/api/meters`);
       if (!res.ok) throw new Error('Failed to load meters');
       const meters = await res.json();
 
@@ -61,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showLoading();
 
     try {
-      const res = await fetch(`/api/data?meterId=${meterId}&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`);
+      const res = await fetch(`${API_URL}/api/data?meterId=${meterId}&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`);
       if (!res.ok) {
         const err = await res.json();
         throw new Error(err.error || 'Server error');
